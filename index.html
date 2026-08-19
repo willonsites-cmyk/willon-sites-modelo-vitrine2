@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Braza Burguer & Grill — Hambúrgueres Artesanais na Brasa</title>
+<meta name="description" content="Hambúrgueres artesanais feitos na brasa, blend 100% Angus e molhos da casa. Peça agora pelo WhatsApp com entrega rápida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sora: ['Sora', 'sans-serif'],
+          inter: ['Inter', 'sans-serif'],
+        },
+        colors: {
+          ember: {
+            amber: '#f59e0b',
+            orange: '#ea580c',
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background-color: #020617; }
+  h1, h2, h3, .font-display { font-family: 'Sora', sans-serif; }
+
+  /* Signature element: floating embers rising from the grill */
+  @keyframes ember-rise {
+    0%   { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+    10%  { opacity: 0.9; }
+    50%  { transform: translateY(-160px) translateX(12px) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-340px) translateX(-8px) scale(0.3); opacity: 0; }
+  }
+  .ember-particle {
+    position: absolute;
+    bottom: 0;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #fbbf24 0%, #ea580c 60%, transparent 100%);
+    filter: blur(0.5px);
+    animation: ember-rise linear infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+  .animate-float { animation: float 4.5s ease-in-out infinite; }
+
+  @keyframes badge-glow {
+    0%, 100% { box-shadow: 0 0 0px 0px rgba(245, 158, 11, 0.0); }
+    50% { box-shadow: 0 0 22px 3px rgba(245, 158, 11, 0.35); }
+  }
+  .animate-badge-glow { animation: badge-glow 2.6s ease-in-out infinite; }
+
+  .text-gradient-brasa {
+    background: linear-gradient(90deg, #f59e0b 0%, #ea580c 60%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .card-hover { transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+  .card-hover:hover { transform: translateY(-6px); border-color: rgba(245, 158, 11, 0.5); box-shadow: 0 20px 40px -18px rgba(0,0,0,0.7); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ember-particle, .animate-float, .animate-badge-glow { animation: none !important; }
+  }
+
+  ::selection { background: #f59e0b; color: #0c0a09; }
+</style>
+</head>
+<body class="bg-slate-950 text-white antialiased">
+
+<!-- 1. PREVIEW RIBBON -->
+<div class="sticky top-0 z-[60] bg-stone-900 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+    <p class="text-xs sm:text-sm text-slate-300">
+      Você está visualizando o <span class="text-amber-400 font-semibold">Modelo Vitrine 2</span> da <span class="text-white font-semibold">Willon Sites</span>
+    </p>
+    <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20o%20site%20Modelo%20Vitrine%202" target="_blank" rel="noopener"
+       class="shrink-0 inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full transition-colors">
+      Quero este site
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- 2. HEADER -->
+<header class="sticky top-[41px] sm:top-[37px] z-50 bg-slate-950/85 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 sm:h-[70px]">
+      <!-- Logo -->
+      <a href="#topo" class="flex items-center gap-2.5 group">
+        <span class="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5.5 h-5.5 text-stone-950" viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2c-.6 2.2-2.6 3.3-2.6 5.6 0 1.2.9 2 1.9 2 1.3 0 1.9-1 1.9-1.8 0 1 .6 1.6 1.3 1.6.9 0 1.6-.8 1.6-1.9C16.1 5.6 13.2 4.6 12 2z"/><path d="M12 8.5c-3.6 0-6.5 2.6-6.5 6.3C5.5 18.4 8.4 21 12 21s6.5-2.6 6.5-6.2c0-3.7-2.9-6.3-6.5-6.3zm0 10.5c-2.4 0-4.3-1.7-4.3-4.1 0-1.6 1-2.6 1.9-3.4-.1.5 0 1.1.4 1.5.5.5 1.2.4 1.5-.1.4-.6.1-1.3-.2-1.9 1.7.5 2.7 2 2.7 3.9 0 2.4-1.6 4.1-2 4.1z"/></svg>
+        </span>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">Braza <span class="text-amber-400">Burguer</span></span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center gap-9 font-semibold text-sm text-slate-300">
+        <a href="#cardapio" class="hover:text-amber-400 transition-colors">Mais Pedidos</a>
+        <a href="#combos" class="hover:text-amber-400 transition-colors">Combos</a>
+        <a href="#diferenciais" class="hover:text-amber-400 transition-colors">Diferenciais</a>
+        <a href="#localizacao" class="hover:text-amber-400 transition-colors">Como Chegar</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Braza%20Burguer%20%F0%9F%94%A5" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-stone-950 font-bold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-orange-600/20 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 12.04 3.6 8.9 8.9 0 0 0 3.15 12.5c0 1.6.4 3.1 1.2 4.4L3 21.4l4.6-1.2a8.9 8.9 0 0 0 4.4 1.2h.02a8.9 8.9 0 0 0 8.9-8.9 8.9 8.9 0 0 0-3.32-6.2Zm-5.56 13.6h-.02a7.4 7.4 0 0 1-3.78-1l-.27-.16-2.8.73.75-2.72-.18-.28a7.4 7.4 0 0 1-1.13-3.98 7.44 7.44 0 0 1 7.44-7.42 7.4 7.4 0 0 1 5.26 2.18 7.36 7.36 0 0 1 2.18 5.24 7.44 7.44 0 0 1-7.45 7.4Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden p-2 -mr-1 text-slate-200">
+          <svg id="iconOpen" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="iconClose" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu panel -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-white/5 bg-slate-950/98 backdrop-blur-md">
+    <nav class="flex flex-col px-4 sm:px-6 py-4 gap-1 font-semibold text-slate-200">
+      <a href="#cardapio" class="py-3 border-b border-white/5 hover:text-amber-400">Mais Pedidos</a>
+      <a href="#combos" class="py-3 border-b border-white/5 hover:text-amber-400">Combos</a>
+      <a href="#diferenciais" class="py-3 border-b border-white/5 hover:text-amber-400">Diferenciais</a>
+      <a href="#localizacao" class="py-3 hover:text-amber-400">Como Chegar</a>
+      <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Braza%20Burguer%20%F0%9F%94%A5" target="_blank" rel="noopener"
+         class="mt-3 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 text-stone-950 font-bold text-sm px-5 py-3 rounded-full">
+        Pedir no WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- 3. HERO -->
+<section id="topo" class="relative overflow-hidden bg-slate-950 pt-14 pb-20 sm:pt-20 sm:pb-28">
+  <!-- background embers (signature element) -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="ember-particle" style="left:8%; width:6px; height:6px; animation-duration:6s; animation-delay:0s;"></div>
+    <div class="ember-particle" style="left:18%; width:4px; height:4px; animation-duration:7.5s; animation-delay:1.2s;"></div>
+    <div class="ember-particle" style="left:30%; width:5px; height:5px; animation-duration:5.5s; animation-delay:2.4s;"></div>
+    <div class="ember-particle" style="left:62%; width:5px; height:5px; animation-duration:8s; animation-delay:0.6s;"></div>
+    <div class="ember-particle" style="left:75%; width:3px; height:3px; animation-duration:6.5s; animation-delay:3s;"></div>
+    <div class="ember-particle" style="left:88%; width:4px; height:4px; animation-duration:7s; animation-delay:1.8s;"></div>
+    <div class="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-orange-600/10 blur-[120px]"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 lg:gap-10 items-center">
+    <!-- Coluna esquerda -->
+    <div>
+      <span class="animate-badge-glow inline-flex items-center gap-2 bg-stone-900/80 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full">
+        🔥 Pão artesanal, blend 100% Angus e molhos da casa
+      </span>
+
+      <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] tracking-tight">
+        O verdadeiro sabor do <span class="text-gradient-brasa">hambúrguer feito no fogo forte.</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-lg leading-relaxed">
+        Blend Angus grelhado na brasa, pão dourado na manteiga e molhos autorais. Peça no delivery e receba quentinho em casa, ou retire fresquinho direto da chapa.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+        <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Braza%20Burguer%20%F0%9F%94%A5" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-stone-950 font-bold text-base px-7 py-4 rounded-full shadow-xl shadow-orange-600/25 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 12.04 3.6 8.9 8.9 0 0 0 3.15 12.5c0 1.6.4 3.1 1.2 4.4L3 21.4l4.6-1.2a8.9 8.9 0 0 0 4.4 1.2h.02a8.9 8.9 0 0 0 8.9-8.9 8.9 8.9 0 0 0-3.32-6.2Zm-5.56 13.6h-.02a7.4 7.4 0 0 1-3.78-1l-.27-.16-2.8.73.75-2.72-.18-.28a7.4 7.4 0 0 1-1.13-3.98 7.44 7.44 0 0 1 7.44-7.42 7.4 7.4 0 0 1 5.26 2.18 7.36 7.36 0 0 1 2.18 5.24 7.44 7.44 0 0 1-7.45 7.4Z"/></svg>
+          Fazer Pedido no WhatsApp
+        </a>
+        <a href="#cardapio"
+           class="inline-flex items-center justify-center gap-2 border border-white/15 hover:border-amber-500/50 hover:bg-white/5 text-white font-semibold text-base px-7 py-4 rounded-full transition-all">
+          Ver Cardápio Completo
+        </a>
+      </div>
+
+      <div class="mt-9 flex items-center gap-6 text-slate-400 text-sm">
+        <div class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.9L18 22l-6-3.9L6 22l1.5-7.5L2 9.6l7.1-.7L12 2z"/></svg>
+          <span><strong class="text-white">4.9</strong> no iFood & Google</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          <span>Entrega em até 40 min</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna direita -->
+    <div class="relative">
+      <div class="absolute -inset-4 bg-gradient-to-br from-amber-500/20 to-orange-600/10 rounded-[2rem] blur-2xl"></div>
+      <div class="relative rounded-[1.75rem] overflow-hidden border border-white/10 shadow-2xl shadow-black/60">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=80"
+             alt="Hambúrguer artesanal suculento com queijo derretendo, grelhado na brasa"
+             class="w-full h-[320px] sm:h-[420px] lg:h-[480px] object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent"></div>
+      </div>
+
+      <!-- Card flutuante -->
+      <div class="animate-float absolute -bottom-6 -left-4 sm:left-4 lg:-left-8 bg-stone-900/95 backdrop-blur border border-amber-500/25 rounded-2xl px-5 py-4 shadow-2xl shadow-black/50 max-w-[260px]">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">⚡</span>
+          <div>
+            <p class="font-display font-bold text-sm text-white leading-snug">Entrega rápida em até 40 min</p>
+            <p class="text-xs text-slate-400 mt-1">4.9 estrelas no iFood & Google</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CARDÁPIO EM DESTAQUE -->
+<section id="cardapio" class="bg-stone-950 py-20 sm:py-24 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-amber-400 font-semibold text-sm tracking-wide uppercase">Cardápio em destaque</span>
+      <h2 class="font-display mt-3 text-3xl sm:text-4xl font-bold text-white">Os favoritos de quem já provou</h2>
+      <p class="mt-4 text-slate-400">Direto da chapa quente para o seu delivery. Escolha e peça em 1 clique.</p>
+    </div>
+
+    <div id="combos" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Item 1 -->
+      <div class="card-hover group bg-stone-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80" alt="Smash Duplo Bacon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="font-display font-bold text-lg text-white">Smash Duplo Bacon</h3>
+          <p class="text-sm text-slate-400 mt-2 flex-1">Dois smash burgers 100% Angus, queijo cheddar duplo, bacon crocante e maionese da casa.</p>
+          <div class="flex items-center justify-between mt-5">
+            <span class="font-display font-bold text-xl text-amber-400">R$ 32,90</span>
+          </div>
+          <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20pedir%20o%20Smash%20Duplo%20Bacon%20%F0%9F%94%A5" target="_blank" rel="noopener"
+             class="mt-4 inline-flex items-center justify-center gap-2 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-stone-950 font-bold text-sm py-3 rounded-full border border-amber-500/30 transition-colors">
+            Pedir este
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="card-hover group bg-stone-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Braza Monster Angus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-orange-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Mais pedido</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="font-display font-bold text-lg text-white">Braza Monster Angus</h3>
+          <p class="text-sm text-slate-400 mt-2 flex-1">200g de blend Angus na brasa, cheddar derretido, cebola caramelizada e molho braza especial.</p>
+          <div class="flex items-center justify-between mt-5">
+            <span class="font-display font-bold text-xl text-amber-400">R$ 38,90</span>
+          </div>
+          <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20pedir%20o%20Braza%20Monster%20Angus%20%F0%9F%94%A5" target="_blank" rel="noopener"
+             class="mt-4 inline-flex items-center justify-center gap-2 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-stone-950 font-bold text-sm py-3 rounded-full border border-amber-500/30 transition-colors">
+            Pedir este
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="card-hover group bg-stone-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80" alt="Porção de Batata Rústica com Cheddar e Bacon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="font-display font-bold text-lg text-white">Batata Rústica Cheddar & Bacon</h3>
+          <p class="text-sm text-slate-400 mt-2 flex-1">Batatas rústicas crocantes cobertas com cheddar cremoso e bacon em cubos.</p>
+          <div class="flex items-center justify-between mt-5">
+            <span class="font-display font-bold text-xl text-amber-400">R$ 24,90</span>
+          </div>
+          <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20pedir%20a%20Porção%20de%20Batata%20Rústica%20com%20Cheddar%20e%20Bacon%20%F0%9F%94%A5" target="_blank" rel="noopener"
+             class="mt-4 inline-flex items-center justify-center gap-2 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-stone-950 font-bold text-sm py-3 rounded-full border border-amber-500/30 transition-colors">
+            Pedir este
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="card-hover group bg-stone-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop" alt="Combo Família com Refrigerante" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+
+
+
+          <span class="absolute top-3 left-3 bg-amber-500 text-stone-950 text-[11px] font-bold px-2.5 py-1 rounded-full">Combo</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="font-display font-bold text-lg text-white">Combo Família + Refri</h3>
+          <p class="text-sm text-slate-400 mt-2 flex-1">4 smash burgers, batata rústica grande e refrigerante 2L. Perfeito para dividir.</p>
+          <div class="flex items-center justify-between mt-5">
+            <span class="font-display font-bold text-xl text-amber-400">R$ 99,90</span>
+          </div>
+          <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20pedir%20o%20Combo%20Família%20com%20Refri%20%F0%9F%94%A5" target="_blank" rel="noopener"
+             class="mt-4 inline-flex items-center justify-center gap-2 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-stone-950 font-bold text-sm py-3 rounded-full border border-amber-500/30 transition-colors">
+            Pedir este
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 5. DIFERENCIAIS -->
+<section id="diferenciais" class="bg-slate-950 py-20 sm:py-24 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-amber-400 font-semibold text-sm tracking-wide uppercase">Por que pedir no Braza</span>
+      <h2 class="font-display mt-3 text-3xl sm:text-4xl font-bold text-white">Diferenciais da casa</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-stone-900/60 border border-white/10 rounded-2xl p-8 text-center hover:border-amber-500/40 transition-colors">
+        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-stone-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-.6 2.2-2.6 3.3-2.6 5.6 0 1.2.9 2 1.9 2 1.3 0 1.9-1 1.9-1.8 0 1 .6 1.6 1.3 1.6.9 0 1.6-.8 1.6-1.9C16.1 5.6 13.2 4.6 12 2z"/><path d="M12 8.5c-3.6 0-6.5 2.6-6.5 6.3C5.5 18.4 8.4 21 12 21s6.5-2.6 6.5-6.2c0-3.7-2.9-6.3-6.5-6.3z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-white">Carne Fresca Nunca Congelada</h3>
+        <p class="text-slate-400 text-sm mt-3 leading-relaxed">Blend 100% Angus moído fresco todos os dias, sem passar pelo congelador.</p>
+      </div>
+
+      <div class="bg-stone-900/60 border border-white/10 rounded-2xl p-8 text-center hover:border-amber-500/40 transition-colors">
+        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-stone-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-white">Embalagem Térmica</h3>
+        <p class="text-slate-400 text-sm mt-3 leading-relaxed">Embalagem que preserva o calor e a crocância do pão até chegar na sua mesa.</p>
+      </div>
+
+      <div class="bg-stone-900/60 border border-white/10 rounded-2xl p-8 text-center hover:border-amber-500/40 transition-colors">
+        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-stone-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-white">Ponto da Carne Escolhido por Você</h3>
+        <p class="text-slate-400 text-sm mt-3 leading-relaxed">Ao ponto, bem passado ou mal passado — no Braza, quem manda no ponto é você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FOOTER / DELIVERY & RETIRADA -->
+<footer id="localizacao" class="bg-stone-950 border-t border-white/5">
+  <!-- CTA final -->
+  <div class="relative overflow-hidden bg-gradient-to-br from-orange-700/20 via-stone-950 to-stone-950 border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Bateu aquela fome? <span class="text-gradient-brasa">Chama no Braza.</span></h2>
+      <p class="mt-4 text-slate-300">Peça agora pelo WhatsApp e receba seu hambúrguer quentinho, direto da brasa.</p>
+      <a href="https://wa.me/5511974121551?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Braza%20Burguer%20%F0%9F%94%A5" target="_blank" rel="noopener"
+         class="mt-8 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-stone-950 font-bold text-base px-8 py-4 rounded-full shadow-xl shadow-orange-600/25 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 12.04 3.6 8.9 8.9 0 0 0 3.15 12.5c0 1.6.4 3.1 1.2 4.4L3 21.4l4.6-1.2a8.9 8.9 0 0 0 4.4 1.2h.02a8.9 8.9 0 0 0 8.9-8.9 8.9 8.9 0 0 0-3.32-6.2Zm-5.56 13.6h-.02a7.4 7.4 0 0 1-3.78-1l-.27-.16-2.8.73.75-2.72-.18-.28a7.4 7.4 0 0 1-1.13-3.98 7.44 7.44 0 0 1 7.44-7.42 7.4 7.4 0 0 1 5.26 2.18 7.36 7.36 0 0 1 2.18 5.24 7.44 7.44 0 0 1-7.45 7.4Z"/></svg>
+        Peça agora no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Dados -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-stone-950" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-.6 2.2-2.6 3.3-2.6 5.6 0 1.2.9 2 1.9 2 1.3 0 1.9-1 1.9-1.8 0 1 .6 1.6 1.3 1.6.9 0 1.6-.8 1.6-1.9C16.1 5.6 13.2 4.6 12 2z"/><path d="M12 8.5c-3.6 0-6.5 2.6-6.5 6.3C5.5 18.4 8.4 21 12 21s6.5-2.6 6.5-6.2c0-3.7-2.9-6.3-6.5-6.3z"/></svg>
+          </span>
+          <span class="font-display font-bold text-lg">Braza Burguer</span>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed">Hambúrgueres artesanais feitos na brasa. Sabor de verdade, do jeito que hambúrguer tem que ser.</p>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold text-white mb-4 text-sm tracking-wide uppercase">Fale com a gente</h4>
+        <ul class="space-y-3 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 12.04 3.6 8.9 8.9 0 0 0 3.15 12.5c0 1.6.4 3.1 1.2 4.4L3 21.4l4.6-1.2a8.9 8.9 0 0 0 4.4 1.2h.02a8.9 8.9 0 0 0 8.9-8.9 8.9 8.9 0 0 0-3.32-6.2Z"/></svg>
+            <a href="https://wa.me/5511974121551" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">(11) 97412-1551</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Rua das Brasas, 245 — Vila Gourmet, São Paulo/SP</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold text-white mb-4 text-sm tracking-wide uppercase">Bairros atendidos</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Vila Gourmet</li>
+          <li>Jardim das Brasas</li>
+          <li>Centro</li>
+          <li>Parque Angus</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold text-white mb-4 text-sm tracking-wide uppercase">Horário de funcionamento</h4>
+        <div class="flex items-start gap-2.5 text-sm text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          <div>
+            <p class="text-white font-semibold">Quarta a Domingo</p>
+            <p>18h às 23h30</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
+      <p>&copy; <span id="anoAtual"></span> Braza Burguer & Grill. Todos os direitos reservados.</p>
+      <p>Site modelo por <a href="https://wa.me/5511974121551" target="_blank" rel="noopener" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Willon Sites</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Ano dinâmico
+  document.getElementById('anoAtual').textContent = new Date().getFullYear();
+
+  // Menu mobile (JS puro, sem dependências)
+  (function () {
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('mobileMenu');
+    var iconOpen = document.getElementById('iconOpen');
+    var iconClose = document.getElementById('iconClose');
+
+    function toggleMenu() {
+      var isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', toggleMenu);
+
+    // Fecha o menu ao clicar em um link
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (!menu.classList.contains('hidden')) toggleMenu();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
